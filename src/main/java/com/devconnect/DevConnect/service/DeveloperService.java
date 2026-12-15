@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequest;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponse;
 import com.devconnect.DevConnect.model.Developer;
 
 import java.util.List;
@@ -17,7 +18,7 @@ public interface DeveloperService {
     /*
     Retrieves a developer profile by ID
      */
-    Optional<Developer> getDeveloperById(Long id);
+    Optional<DeveloperResponse> getDeveloperById(Long id);
 
     /*
     Search developers by skill(Case-Sensitive)

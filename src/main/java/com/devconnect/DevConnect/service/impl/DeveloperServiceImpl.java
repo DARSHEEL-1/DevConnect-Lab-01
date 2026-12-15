@@ -1,6 +1,7 @@
 package com.devconnect.DevConnect.service.impl;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequest;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponse;
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
@@ -29,8 +30,13 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public Optional<Developer> getDeveloperById(Long id) {
-        return developerRepository.findById(id);
+    public Optional<DeveloperResponse> getDeveloperById(Long id) {
+        Optional<Developer> developer = developerRepository.findById(id);
+
+        // Create DeveloperResponseDTO from Developer Entity.
+        DeveloperResponse developerResponse = new DeveloperResponse();
+
+        return Optional.of(developerResponse);
     }
 
     @Override
@@ -39,12 +45,18 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public Developer createDeveloper(CreateDeveloperRequest createDeveloperRequest) {
+    public Developer createDeveloper(CreateDeveloperRequest request) {
 
-        if(developerRepository.findByEmail(developer.getEmail()).isPresent() ||
-        developerRepository.findByPhoneNumber(developer.getPhoneNumber()).isPresent()) {
+        if(developerRepository.findByEmailORPhoneNumber(
+                request.getEmail(), request.getPhoneNumber()).isPresent()) {
             return null;
         }
+
+        Developer developer = new Developer();
+        developer.setEmail(request.getEmail());
+        developer.setPhoneNumber(request.getPhoneNumber());
+        developer.setBio(request.getBio());
+        // Set the remaining values
 
         return developerRepository.save(developer);
     }
