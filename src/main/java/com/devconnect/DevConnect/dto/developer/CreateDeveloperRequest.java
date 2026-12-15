@@ -10,7 +10,7 @@ public class CreateDeveloperRequest {
 
     @NotBlank(message = "Email is required and must not be blank")
     @Email(message = "Email must be a valid email address")
-    @Size(max=100, message = "Email must not exceed 100 characters")
+    @Size(max = 100, message = "Email must not exceed 100 characters")
     private String email;
 
     @NotBlank(message = "Phone Number is required and must not be blank")
@@ -35,8 +35,6 @@ public class CreateDeveloperRequest {
     @Size(max = 255, message = "LinkedIn URL must not exceed 255 characters")
     private String linkedInUrl;
 
-    // Constructors
-
     public CreateDeveloperRequest() {}
 
     public CreateDeveloperRequest(
@@ -45,18 +43,15 @@ public class CreateDeveloperRequest {
             String bio,
             Integer yearsOfExperience,
             String githubUrl,
-            String linkedinUrl
+            String linkedInUrl
     ) {
         this.name = name;
         this.email = email;
         this.bio = bio;
         this.yearsOfExperience = yearsOfExperience;
         this.githubUrl = githubUrl;
-        this.linkedInUrl = linkedinUrl;
+        this.linkedInUrl = linkedInUrl;
     }
-
-    // Getter and Setter Methods
-
 
     public String getName() {
         return name;
@@ -66,13 +61,20 @@ public class CreateDeveloperRequest {
         this.name = name;
     }
 
-
     public String getEmail() {
         return email;
     }
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getBio() {
@@ -105,13 +107,5 @@ public class CreateDeveloperRequest {
 
     public void setLinkedInUrl(String linkedInUrl) {
         this.linkedInUrl = linkedInUrl;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
     }
 }

@@ -1,7 +1,6 @@
 package com.devconnect.DevConnect.model;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,58 +11,43 @@ public class Project {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "project_id")
     private Long projectId;
 
-    @Column(name = "project_title",
-            nullable = false)
+    @Column(name = "project_title", nullable = false)
     private String projectTitle;
 
-    @Column(name = "project_description",
-            nullable = false)
+    @Column(name = "project_description", columnDefinition = "TEXT")
     private String projectDescription;
 
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "project_skills",
-            joinColumns = @JoinColumn(name = "projectId"))
-    private List<String> skills = new ArrayList<>();
+    @Column(name = "github_url")
+    private String githubUrl;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
-    private Developer projectOwner;
+    private Developer owner;
 
-    @OneToMany(
-            mappedBy = "project",
-            fetch = FetchType.LAZY,
-            cascade = CascadeType.ALL
-    )
+    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProjectMember> members = new ArrayList<>();
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    // Keep your existing skills mapping if already defined
+    @ManyToMany
     @JoinTable(
-            name = "project_tech_stack",
-            joinColumns = @JoinColumn(name = "project_id"),
-            inverseJoinColumns = @JoinColumn(name = "skill_id")
+        name = "project_skills",
+        joinColumns = @JoinColumn(name = "project_id"),
+        inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
-    private List<Skill> techStack = new ArrayList<>();
-
-
-    @Column(name = "created_at")
-    private LocalDateTime projectCreatedAt;
-
-    @Column(name = "github_url")
-    private String gitHubUrl;
-
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "project_members")
-    private List<Long> memberIds;
+    private List<Skill> skills = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {
-        this.projectCreatedAt = LocalDateTime.now();
+        if (this.createdAt == null) {
+            this.createdAt = LocalDateTime.now();
+        }
     }
-
-    public Project() {}
-
 
     public Long getProjectId() {
         return projectId;
@@ -89,44 +73,24 @@ public class Project {
         this.projectDescription = projectDescription;
     }
 
-    public List<String> getSkills() {
-        return skills;
+    public String getGithubUrl() {
+        return githubUrl;
     }
 
-    public void setSkills(List<String> skills) {
-        this.skills = skills;
+    public void setGithubUrl(String githubUrl) {
+        this.githubUrl = githubUrl;
     }
 
-    public LocalDateTime getProjectCreatedAt() {
-        return projectCreatedAt;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setProjectCreatedAt(LocalDateTime projectCreatedAt) {
-        this.projectCreatedAt = projectCreatedAt;
+    public Developer getOwner() {
+        return owner;
     }
 
-    public String getGitHubUrl() {
-        return gitHubUrl;
-    }
-
-    public void setGitHubUrl(String gitHubUrl) {
-        this.gitHubUrl = gitHubUrl;
-    }
-
-    public List<Long> getMemberIds() {
-        return memberIds;
-    }
-
-    public void setMemberIds(List<Long> memberIds) {
-        this.memberIds = memberIds;
-    }
-
-    public Developer getProjectOwner() {
-        return projectOwner;
-    }
-
-    public void setProjectOwner(Developer projectOwner) {
-        this.projectOwner = projectOwner;
+    public void setOwner(Developer owner) {
+        this.owner = owner;
     }
 
     public List<ProjectMember> getMembers() {
@@ -137,11 +101,11 @@ public class Project {
         this.members = members;
     }
 
-    public List<Skill> getTechStack() {
-        return techStack;
+    public List<Skill> getSkills() {
+        return skills;
     }
 
-    public void setTechStack(List<Skill> techStack) {
-        this.techStack = techStack;
+    public void setSkills(List<Skill> skills) {
+        this.skills = skills;
     }
 }

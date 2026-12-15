@@ -3,20 +3,12 @@ package com.devconnect.DevConnect.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-
-//public class DeveloperId implements Serializable {
-//    private String id;
-//    private String phoneNumber;
-//}
-
 @Entity
-@Table(name = "developers"
-)
+@Table(name = "developers")
 public class Developer {
 
     @Id
@@ -48,7 +40,6 @@ public class Developer {
     @Column(name = "city")
     private String city;
 
-
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "developer_skills",  // Join Table Name
@@ -57,23 +48,23 @@ public class Developer {
     )
     private List<Skill> skills = new ArrayList<>();
 
-    @Column(name ="linkedin_url")
+    @Column(name = "linkedin_url")
     private String linkedInURL;
 
-    @Column(name ="github_url")
+    @Column(name = "github_url")
     private String githubInURL;
 
-    @Column(name ="years_of_experience")
+    @Column(name = "years_of_experience")
     private Double yearsOfExperience;
 
-    @Column(name="created_at", updatable = false)
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name="updated_at")
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     @OneToMany(
-            mappedBy = "projectOwner",
+            mappedBy = "owner",
             fetch = FetchType.LAZY,
             cascade = CascadeType.ALL
     )
@@ -96,7 +87,6 @@ public class Developer {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
-
 
     // Empty Constructor (No - arg constructor) --> Required by JPA
     public Developer() {}
@@ -145,10 +135,12 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
     public void setSkills(List<Skill> skills) {
         if (skills == null) {
-            this.skills = skills;
+            this.skills = new ArrayList<>();
+        } else {
+            this.skills.clear();
+            this.skills.addAll(skills);
         }
     }
 
@@ -161,10 +153,12 @@ public class Developer {
 
     public void addSkills(List<Skill> skills) {
         if (skills == null) {
-            this.skills = skills;
-        } else {
-            this.skills.addAll(skills);
+            return;
         }
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        this.skills.addAll(skills);
     }
 
     public String getLinkedInURL() {
